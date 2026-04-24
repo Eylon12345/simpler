@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simpler - Interactive Text Simplifier</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Interactive Text Simplifier</h1>
+      <p class="subtitle">
+        Upload text and an infographic image, then highlight any phrase/sentence/paragraph to simplify it repeatedly for your reading level.
+      </p>
+
+      <section class="panel controls">
+        <div class="field field-wide">
+          <label for="apiKeyInput">OpenAI API key</label>
+          <input id="apiKeyInput" type="password" placeholder="sk-..." autocomplete="off" />
+          <label class="inline">
+            <input id="rememberKey" type="checkbox" />
+            Remember key in this browser
+          </label>
+        </div>
+
+        <div class="field">
+          <label for="modelSelect">Model</label>
+          <select id="modelSelect">
+            <option value="gpt-5.5">gpt-5.5</option>
+            <option value="gpt-5.4">gpt-5.4</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="levelSelect">Reading level</label>
+          <select id="levelSelect">
+            <option>Elementary school</option>
+            <option selected>Middle school</option>
+            <option>High school</option>
+            <option>College</option>
+            <option>Professional</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="textUpload">Upload text file (.txt)</label>
+          <input id="textUpload" type="file" accept=".txt,text/plain" />
+        </div>
+
+        <div class="field">
+          <label for="imageUpload">Upload infographic image</label>
+          <input id="imageUpload" type="file" accept="image/*" />
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Document</h2>
+        <div id="editor" class="editor" contenteditable="true" spellcheck="true">
+Paste text here or upload a .txt file. Then select any words/sentence/paragraph and click “Simplify Selection”.
+        </div>
+        <button id="simplifyBtn" class="primary">Simplify Selection</button>
+        <p id="status" class="status"></p>
+      </section>
+
+      <section class="panel">
+        <h2>Infographic Preview</h2>
+        <img id="preview" alt="Infographic preview" class="preview" />
+      </section>
+
+      <section class="panel">
+        <h2>Simplification History</h2>
+        <ul id="history" class="history"></ul>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
